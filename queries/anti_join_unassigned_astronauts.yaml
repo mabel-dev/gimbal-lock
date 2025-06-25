@@ -1,0 +1,8 @@
+name: anti_join_no_mission
+sql: |
+    SELECT a.name
+    FROM data.astronauts a
+    LEFT ANTI JOIN data.missions m ON m.astronaut_id = a.astronaut_id
+feature_tags: [LEFT ANTI JOIN]
+notes: |
+    Anti-join to find astronauts who never flew a mission.

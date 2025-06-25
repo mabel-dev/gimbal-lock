@@ -1,0 +1,9 @@
+name: semi_join_us_astronauts
+sql: |
+    SELECT a.astronaut_id
+    FROM data.astronauts a
+    LEFT SEMI JOIN data.missions m ON m.astronaut_id = a.astronaut_id
+    WHERE a.country = 'USA'
+feature_tags: [LEFT SEMI JOIN, PUSHABLE FILTER]
+notes: |
+    Semi-join via correlated subquery with pushable filter.

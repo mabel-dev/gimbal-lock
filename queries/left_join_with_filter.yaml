@@ -1,0 +1,9 @@
+name: left_join_filter_successful_missions
+sql: |
+    SELECT a.name, m.mission_id
+    FROM data.astronauts a
+    LEFT JOIN data.missions m ON a.astronaut_id = m.astronaut_id
+    WHERE m.success = true
+feature_tags: [LEFT JOIN, PUSHABLE FILTER]
+notes: |
+    Tests LEFT JOIN with a filter that should be pushed into the scan of missions.

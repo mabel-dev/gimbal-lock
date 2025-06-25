@@ -1,0 +1,9 @@
+name: group_by_destination_mass_avg
+sql: |
+    SELECT b.name, AVG(m.mass_kg) AS avg_mass
+    FROM data.missions m
+    INNER JOIN data.bodies b ON m.destination_id = b.destination_id
+    GROUP BY b.name
+feature_tags: [INNER JOIN, GROUP BY, AGGREGATIONS]
+notes: |
+    Average aggregation and grouping after join.

@@ -1,0 +1,8 @@
+name: unpushable_filter_year_extract
+sql: |
+    SELECT *
+    FROM data.missions
+    WHERE EXTRACT(YEAR FROM launch_date) = 2020
+feature_tags: [UNPUSHABLE FILTER]
+notes: |
+    Tests whether EXTRACT prevents filter pushdown.
