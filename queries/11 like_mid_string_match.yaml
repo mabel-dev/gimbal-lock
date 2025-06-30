@@ -1,0 +1,8 @@
+name: like_mid_string_match
+sql: |
+    SELECT name
+    FROM data.astronauts
+    WHERE name LIKE '%naut 12%'
+feature_tags: [UNPUSHABLE FILTER, LIKE]
+notes: |
+    LIKE with mid-string wildcard is generally unpushable and worst-case for pattern match cost.

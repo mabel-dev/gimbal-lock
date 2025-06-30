@@ -6,12 +6,15 @@ Executes all YAML-defined queries using Opteryx.
 Does not collect telemetry — just checks execution success.
 """
 
-import os
 import glob
-import yaml
-from typing import List, Dict
+import os
+import time
+from typing import Dict
+from typing import List
 
-from opteryx import query_to_arrow  # adjust if using a session wrapper
+import opteryx
+import yaml
+from opteryx import Connection
 
 QUERY_DIR = "./queries"
 
@@ -30,25 +33,33 @@ def load_queries_from_yaml(directory: str) -> List[Dict]:
     return queries
 
 
-def run_single_query(qdef: Dict):
+def run_single_query(qdef: Dict) -> int:
+    conn = Connection()
     name = qdef.get("name", "<unnamed>")
-    print(f"▶ {name}")
+    print(f"▶ {name}", end=" ", flush=True)
     try:
-        result = query_to_arrow(qdef["sql"])
-        _ = list(result)  # Force execution
-        print(f"✔ {name}")
+        curr = conn.cursor()
+        start_time = time.perf_counter_ns()
+        t = curr.execute_to_arrow(qdef["sql"])
+        end_time = time.perf_counter_ns()
+        print(f"✔ ({t.shape}) executed in {(end_time - start_time) / 1_000_000:.2f} ms")
+        return end_time - start_time
     except Exception as e:
-        print(f"❌ {name} FAILED")
+        print("❌ FAILED")
         print(f"    {type(e).__name__}: {e}")
 
 
 def run_all_queries():
     queries = load_queries_from_yaml(QUERY_DIR)
+    print(f"Found opteryx version {opteryx.__version__}")
     print(f"🔍 Loaded {len(queries)} queries.\n")
 
-    for qdef in queries:
-        run_single_query(qdef)
+    elasped_time = 0
 
+    for qdef in queries:
+        elasped_time += run_single_query(qdef)
+
+    print(f"\nTotal execution time: {elasped_time / 1_000_000:.2f} ms")
 
 if __name__ == "__main__":
     run_all_queries()

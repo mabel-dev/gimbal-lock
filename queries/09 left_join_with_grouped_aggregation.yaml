@@ -1,0 +1,9 @@
+name: left_join_with_grouped_aggregation
+sql: |
+    SELECT a.country, COUNT(m.mission_id) AS missions_flown
+    FROM data.astronauts a
+    LEFT JOIN data.missions m ON a.astronaut_id = m.astronaut_id
+    GROUP BY a.country
+feature_tags: [LEFT JOIN, GROUP BY, AGGREGATIONS]
+notes: |
+    Tests grouped aggregation with possible null-extended rows from LEFT JOIN.

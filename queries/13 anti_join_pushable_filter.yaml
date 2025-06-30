@@ -1,0 +1,9 @@
+name: anti_join_retired_spacecraft
+sql: |
+    SELECT s.name
+    FROM data.spacecraft s
+    LEFT ANTI JOIN data.missions m ON s.spacecraft_id = m.spacecraft_id
+    WHERE s.in_service = false
+feature_tags: [LEFT ANTI JOIN, PUSHABLE FILTER]
+notes: |
+    Returns spacecraft that have never flown a mission and are no longer in service. Combines anti join and pushable filter.

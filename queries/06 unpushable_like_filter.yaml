@@ -1,0 +1,9 @@
+name: left_join_like_filter
+sql: |
+    SELECT m.mission_id, a.name
+    FROM data.missions m
+    LEFT JOIN data.astronauts a ON m.astronaut_id = a.astronaut_id
+    WHERE a.name LIKE '%John%'
+feature_tags: [LEFT JOIN, UNPUSHABLE FILTER, LIKE]
+notes: |
+    Uses LIKE with a pattern which is typically unpushable. Combines join and string-matching filter.

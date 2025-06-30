@@ -1,0 +1,9 @@
+name: join_with_like_on_astronaut_name
+sql: |
+    SELECT m.mission_id, a.name
+    FROM data.missions m
+    INNER JOIN data.astronauts a ON m.astronaut_id = a.astronaut_id
+    WHERE a.name LIKE '%than%'
+feature_tags: [INNER JOIN, UNPUSHABLE FILTER, LIKE]
+notes: |
+    INNER JOIN with a mid-string wildcard LIKE — worst case for pushdown and useful for string-matching performance tests.

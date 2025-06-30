@@ -1,0 +1,9 @@
+name: multi_way_join_missions_astronauts_spacecraft
+sql: |
+    SELECT m.mission_id, a.name, s.name AS spacecraft
+    FROM data.missions m
+    INNER JOIN data.astronauts a ON m.astronaut_id = a.astronaut_id
+    INNER JOIN data.spacecraft s ON m.spacecraft_id = s.spacecraft_id
+feature_tags: [INNER JOIN, MULTIWAY JOIN]
+notes: |
+    Tests two chained INNER JOINs across three tables. Baseline test for multi-way joins without filters or aggregates.

@@ -1,0 +1,9 @@
+name: inner_join_with_pushable_filter
+sql: |
+    SELECT m.mission_id, b.name
+    FROM data.missions m
+    INNER JOIN data.bodies b ON m.destination_id = b.destination_id
+    WHERE m.duration_days > 100
+feature_tags: [INNER JOIN, PUSHABLE FILTER]
+notes: |
+    Tests pushable numeric filter applied to a join input table.

@@ -1,0 +1,8 @@
+name: aggregation_filtered_mass
+sql: |
+    SELECT COUNT(*) AS mission_count, AVG(mass_kg) AS avg_mass
+    FROM data.missions
+    WHERE success = true AND mass_kg > 1000
+feature_tags: [AGGREGATIONS, PUSHABLE FILTER]
+notes: |
+    Two pushable filters and simple aggregates. No joins — stress on scan+agg performance.

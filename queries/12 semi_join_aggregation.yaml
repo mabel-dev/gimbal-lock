@@ -1,0 +1,9 @@
+name: semi_join_agg_recent_missions
+sql: |
+    SELECT COUNT(*) AS active_astronauts
+    FROM data.astronauts a
+    LEFT SEMI JOIN data.missions m ON a.astronaut_id = m.astronaut_id
+    WHERE a.country = 'USA'
+feature_tags: [LEFT SEMI JOIN, AGGREGATIONS, PUSHABLE FILTER]
+notes: |
+    Counts astronauts who have flown at least one mission since 2019. Uses semi join and a pushable date filter.

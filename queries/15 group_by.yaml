@@ -1,0 +1,8 @@
+name: group_by_launch_site
+sql: |
+    SELECT launch_site_id, COUNT(*) AS launch_count
+    FROM data.missions
+    GROUP BY launch_site_id
+feature_tags: [GROUP BY, AGGREGATIONS]
+notes: |
+    Group by on a single column within a single table. No joins. Baseline aggregation pattern.
