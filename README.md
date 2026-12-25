@@ -1,6 +1,6 @@
 # Gimbal Lock
 
-**Gimbal Lock** is Opteryx’s performance benchmarking tool — designed provide a reproducable method to measure query execution performance between different versions of the engine. It executes queries testing different aspects of the engine and collects structured telemetry for comparision and trend analysis.
+**Gimbal Lock** is Opteryx’s performance benchmarking tool — designed to provide a reproducible method to measure query execution performance between different versions of the engine. It executes queries testing different aspects of the engine and collects structured telemetry for comparison and trend analysis.
 
 Like its namesake, Gimbal Lock helps uncover hidden limitations under specific orientations — in this case, query plans, joins, and filter paths.
 
